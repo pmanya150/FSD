@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="ad"></p>
+    <script>
+        const car =['car1','car2','car3','car4'];
+        let text="";//nulll character is used to store the value in the variable.
+    /*for(let i=0;i<car.length;i++)
+    {
+        text+=car[i]+"<br>";
+    }
+        document.write(text);*/
+        // document.getElementById("ad").innerHTML=text;
+
+        for(let i=0;i<car.length;i++)
+        {
+            if(i==1)
+            {
+                continue;
+            }
+            text+=car[i]+"<br>";
+        }
+    </script>
+</body>
+</html>
