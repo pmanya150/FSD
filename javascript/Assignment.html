@@ -3,9 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Online Shop</title>
+
+    <style>
+        h1 {
+            text-align: center;
+            font-size: 30px;
+        }
+
+        .container {
+            width: 300px;
+            border: 2px solid black;
+            height: 500px;
+            margin: auto;
+            text-align: center;
+            padding: 20px;
+            background-color: lightblue;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        select,
+        input {
+            padding: 6px;
+            margin: 8px;
+        }
+
+        .button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
 </head>
+
 <body>
-    
+
+<div class="container">
+
+    <h1>Online Shop</h1>
+
+    <div class="product">
+        <span>Tea:</span>
+        <span>₹100</span>
+    </div>
+
+    <div class="product">
+        <span>Coffee:</span>
+        <span>₹200</span>
+    </div>
+
+    <div class="product">
+        <span>Rice:</span>
+        <span>₹300</span>
+    </div>
+
+    <div class="product">
+        <span>Wheat:</span>
+        <span>₹700</span>
+    </div>
+
+    <br>
+
+    <!-- Product Selection -->
+    <label>Select Product:</label>
+    <select id="product">
+        <option value="100">Tea - ₹100</option>
+        <option value="200">Coffee - ₹200</option>
+        <option value="300">Rice - ₹300</option>
+        <option value="700">Wheat - ₹700</option>
+    </select>
+
+    <br>
+
+    <!-- Quantity -->
+    <label>Quantity:</label>
+    <input type="number" id="quantity" min="1" value="1">
+
+    <br>
+
+    <input 
+        type="button" 
+        class="button"
+        onclick="myFunction()" 
+        value="Calculate Total"
+    >
+
+    <!-- Result -->
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function myFunction() {
+
+    // Get selected product price
+    let price = parseInt(document.getElementById("product").value);
+
+    // Get quantity
+    let quantity = parseInt(document.getElementById("quantity").value);
+
+    // Calculate total
+    let total = price * quantity;
+
+    // Display result
+    document.getElementById("result").innerHTML =
+        "Quantity: " + quantity +
+        "<br>Total Amount: ₹" + total;
+}
+
+</script>
+
 </body>
 </html>
